@@ -1,0 +1,16 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle
+        run: dotnet build PilotSker.csproj -c Release -o out
+      - name: Exe'yi yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: PilotSker
+          path: out/PilotSker.exe
