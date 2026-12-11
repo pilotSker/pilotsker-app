@@ -21,12 +21,70 @@
       <Setter Property="BorderThickness" Value="0"/>
       <Setter Property="Margin" Value="0,10,0,0"/>
     </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#8C9099"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" CornerRadius="10" Background="Transparent" Padding="12,9" Margin="0,1">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#22252B"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#262A30"/>
+                <Setter Property="Foreground" Value="#F4F5F7"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button">
+      <Setter Property="Foreground" Value="#06251D"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="24,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="11" Background="#34D399" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.35"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Ghost" TargetType="Button" BasedOn="{StaticResource Primary}">
+      <Setter Property="Foreground" Value="#F4F5F7"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="11" Background="#2B2E35" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Opacity" Value="0.8"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
   </Window.Resources>
   <Grid>
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="230"/>
       <ColumnDefinition Width="*"/>
     </Grid.ColumnDefinitions>
+
     <Border Background="#111216" BorderBrush="#2B2E34" BorderThickness="0,0,1,0">
       <StackPanel Margin="18">
         <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
@@ -36,44 +94,92 @@
             <TextBlock x:Name="verText" Foreground="#8C9099" FontSize="11"/>
           </StackPanel>
         </StackPanel>
-        <TextBlock Text="Genel Bakış" FontWeight="SemiBold" Padding="12,9" Background="#262A30"/>
-        <TextBlock Text="Temizlik (yakında)" Foreground="#8C9099" Padding="12,9"/>
-        <TextBlock Text="Windows Ayarları (yakında)" Foreground="#8C9099" Padding="12,9"/>
-        <TextBlock Text="Oyun Profili (yakında)" Foreground="#8C9099" Padding="12,9"/>
+        <RadioButton x:Name="navDash" Style="{StaticResource Nav}" Content="Genel Bakış" GroupName="nav" Checked="Nav_Checked" Tag="dash"/>
+        <RadioButton x:Name="navClean" Style="{StaticResource Nav}" Content="Temizlik" GroupName="nav" Checked="Nav_Checked" Tag="clean"/>
+        <TextBlock Text="Windows Ayarları (yakında)" Foreground="#5E626B" Padding="12,9"/>
+        <TextBlock Text="Oyun Profili (yakında)" Foreground="#5E626B" Padding="12,9"/>
       </StackPanel>
     </Border>
-    <StackPanel Grid.Column="1" Margin="32,28">
-      <TextBlock Text="Genel Bakış" FontSize="30" FontWeight="Bold"/>
-      <TextBlock Text="Bilgisayarının şu anki durumu." Foreground="#8C9099" Margin="0,4,0,16"/>
-      <UniformGrid Columns="3">
-        <Border Style="{StaticResource Card}">
-          <StackPanel>
-            <TextBlock Text="İşlemci" Foreground="#8C9099"/>
-            <TextBlock x:Name="cpuText" Text="--" FontSize="28" FontWeight="Bold"/>
-            <ProgressBar x:Name="cpuBar" Style="{StaticResource Bar}"/>
+
+    <Grid Grid.Column="1" Margin="32,28">
+      <!-- GENEL BAKIS -->
+      <StackPanel x:Name="pgDash">
+        <TextBlock Text="Genel Bakış" FontSize="30" FontWeight="Bold"/>
+        <TextBlock Text="Bilgisayarının şu anki durumu." Foreground="#8C9099" Margin="0,4,0,16"/>
+        <UniformGrid Columns="3">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="İşlemci" Foreground="#8C9099"/>
+              <TextBlock x:Name="cpuText" Text="--" FontSize="28" FontWeight="Bold"/>
+              <ProgressBar x:Name="cpuBar" Style="{StaticResource Bar}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="Bellek (RAM)" Foreground="#8C9099"/>
+              <TextBlock x:Name="ramText" Text="--" FontSize="28" FontWeight="Bold"/>
+              <ProgressBar x:Name="ramBar" Style="{StaticResource Bar}"/>
+              <TextBlock x:Name="ramSub" Foreground="#8C9099" FontSize="12" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="Ekran kartı (NVIDIA)" Foreground="#8C9099"/>
+              <TextBlock x:Name="gpuText" Text="--" FontSize="28" FontWeight="Bold"/>
+              <ProgressBar x:Name="gpuBar" Style="{StaticResource Bar}"/>
+              <TextBlock x:Name="gpuSub" Foreground="#8C9099" FontSize="12" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+        </UniformGrid>
+      </StackPanel>
+
+      <!-- TEMIZLIK -->
+      <Grid x:Name="pgClean" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Temizlik" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Gereksiz dosyaları tara, seç, sil. Kişisel dosyalarına dokunulmaz." Foreground="#8C9099" Margin="0,4,0,14"/>
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="btnScan" Style="{StaticResource Ghost}" Content="Yeniden Tara" Width="130" Click="BtnScan_Click"/>
+            <Button x:Name="btnClean" Style="{StaticResource Primary}" Content="Seçilenleri Temizle" Margin="10,0,0,0" Click="BtnClean_Click"/>
           </StackPanel>
-        </Border>
-        <Border Style="{StaticResource Card}">
-          <StackPanel>
-            <TextBlock Text="Bellek (RAM)" Foreground="#8C9099"/>
-            <TextBlock x:Name="ramText" Text="--" FontSize="28" FontWeight="Bold"/>
-            <ProgressBar x:Name="ramBar" Style="{StaticResource Bar}"/>
-            <TextBlock x:Name="ramSub" Foreground="#8C9099" FontSize="12" Margin="0,6,0,0"/>
-          </StackPanel>
-        </Border>
-        <Border Style="{StaticResource Card}">
-          <StackPanel>
-            <TextBlock Text="Ekran kartı (NVIDIA)" Foreground="#8C9099"/>
-            <TextBlock x:Name="gpuText" Text="--" FontSize="28" FontWeight="Bold"/>
-            <ProgressBar x:Name="gpuBar" Style="{StaticResource Bar}"/>
-            <TextBlock x:Name="gpuSub" Foreground="#8C9099" FontSize="12" Margin="0,6,0,0"/>
-          </StackPanel>
-        </Border>
-      </UniformGrid>
-      <Border Style="{StaticResource Card}" Margin="6,12,6,6">
-        <TextBlock x:Name="infoText" TextWrapping="Wrap" Foreground="#8C9099"
-                   Text="Bu, PowerShell'siz yeni sürümün ilk iskeleti. Derleme hattı çalışınca özellikler tek tek taşınacak."/>
-      </Border>
-    </StackPanel>
+          <TextBlock x:Name="totalText" Text="Seçili toplam: —" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <ItemsControl x:Name="cleanList" Margin="0,0,10,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Background="#1F2127" BorderBrush="#2B2E34" BorderThickness="1" CornerRadius="12" Padding="16,10" Margin="0,0,0,6">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox IsChecked="{Binding Checked, Mode=TwoWay}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Text="{Binding Name}" FontSize="14"/>
+                      <TextBlock Text="{Binding Desc}" Foreground="#8C9099" FontSize="12" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <StackPanel Grid.Row="3" Margin="0,12,0,0">
+          <ProgressBar x:Name="cleanProg" Style="{StaticResource Bar}" Margin="0"/>
+          <TextBlock x:Name="cleanStatus" Text="Hazır." Foreground="#8C9099" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
   </Grid>
 </Window>

@@ -1,6 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Threading;
 
 namespace PilotSker
@@ -8,6 +13,9 @@ namespace PilotSker
     public partial class MainWindow : Window
     {
         private readonly DispatcherTimer timer = new DispatcherTimer();
+        private List<CleanCategory> cats = new List<CleanCategory>();
+        private bool busy = false;
+        private bool scannedOnce = false;
 
         public MainWindow()
         {
@@ -17,7 +25,101 @@ namespace PilotSker
             timer.Tick += delegate { Tick(); };
             Tick();
             timer.Start();
-            StateChanged += delegate { if (WindowState == WindowState.Minimized) timer.Stop(); else timer.Start(); };
+            StateChanged += delegate { if (WindowState == WindowState.Minimized) timer.Stop(); else if (pgDash.Visibility == Visibility.Visible) timer.Start(); };
+
+            cats = Cleaner.Build();
+            foreach (CleanCategory c in cats) c.PropertyChanged += OnCatChanged;
+            cleanList.ItemsSource = cats;
+            navDash.IsChecked = true;
+        }
+
+        private void OnCatChanged(object s, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == "Checked" || e.PropertyName == "Size") UpdateTotal();
+        }
+
+        private void UpdateTotal()
+        {
+            if (!scannedOnce) { totalText.Text = "Seçili toplam: —"; return; }
+            long sum = cats.Where(c => c.Checked).Sum(c => c.Size);
+            totalText.Text = "Seçili toplam: " + Cleaner.FormatSize(sum);
+        }
+
+        private void Nav_Checked(object sender, RoutedEventArgs e)
+        {
+            if (pgDash == null || pgClean == null) return;
+            string tag = (string)((RadioButton)sender).Tag;
+            pgDash.Visibility = tag == "dash" ? Visibility.Visible : Visibility.Collapsed;
+            pgClean.Visibility = tag == "clean" ? Visibility.Visible : Visibility.Collapsed;
+            // Canli sensorler yalniz Genel Bakis acikken calisir (CPU tasarrufu)
+            if (tag == "dash") { Tick(); timer.Start(); } else timer.Stop();
+            if (tag == "clean" && !scannedOnce && !busy) BtnScan_Click(null, null);
+        }
+
+        private void SetBusy(bool on)
+        {
+            busy = on;
+            btnScan.IsEnabled = !on;
+            btnClean.IsEnabled = !on;
+            navDash.IsEnabled = !on;
+        }
+
+        private async void BtnScan_Click(object sender, RoutedEventArgs e)
+        {
+            if (busy) return;
+            SetBusy(true);
+            try
+            {
+                cleanProg.Value = 0;
+                int n = cats.Count, i = 0;
+                foreach (CleanCategory c in cats)
+                {
+                    i++;
+                    cleanStatus.Text = "Taranıyor: " + c.Name;
+                    CleanCategory cc = c;
+                    long size = await Task.Run(() => Cleaner.Measure(cc));
+                    cc.Size = size; cc.Scanned = true;
+                    cleanProg.Value = 100.0 * i / n;
+                }
+                scannedOnce = true;
+                UpdateTotal();
+                cleanStatus.Text = "Tarama bitti.";
+            }
+            catch (Exception ex) { cleanStatus.Text = "Hata: " + ex.Message; }
+            SetBusy(false);
+        }
+
+        private async void BtnClean_Click(object sender, RoutedEventArgs e)
+        {
+            if (busy) return;
+            List<CleanCategory> sel = cats.Where(c => c.Checked).ToList();
+            if (sel.Count == 0) { cleanStatus.Text = "Önce temizlenecek bir şey seç."; return; }
+            if (sel.Any(c => c.Special == "recycle"))
+            {
+                if (MessageBox.Show(this, "Geri dönüşüm kutusundaki her şey kalıcı olarak silinecek. Devam edilsin mi?", "PilotSker", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+            }
+            SetBusy(true);
+            long freed = 0;
+            try
+            {
+                cleanProg.Value = 0;
+                int n = sel.Count, i = 0;
+                foreach (CleanCategory c in sel)
+                {
+                    i++;
+                    cleanStatus.Text = "Temizleniyor: " + c.Name;
+                    CleanCategory cc = c;
+                    long f = await Task.Run(() => Cleaner.Clean(cc));
+                    freed += f;
+                    long left = await Task.Run(() => Cleaner.Measure(cc));
+                    cc.Size = left;
+                    cleanProg.Value = 100.0 * i / n;
+                }
+                cleanStatus.Text = "Bitti. " + Cleaner.FormatSize(freed) + " yer açıldı. (Kullanımdaki dosyalar silinemez, kalan boyut yanda görünür.)";
+            }
+            catch (Exception ex) { cleanStatus.Text = "Hata: " + ex.Message; }
+            UpdateTotal();
+            SetBusy(false);
         }
 
         private void Tick()
