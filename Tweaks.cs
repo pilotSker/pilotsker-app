@@ -116,6 +116,7 @@ namespace PilotSker
             }
         }
 
+        public static string GetUltimateGuidPublic() { return GetUltimateGuid(); }
         private static string GetUltimateGuid()
         {
             string o; string guid = null;

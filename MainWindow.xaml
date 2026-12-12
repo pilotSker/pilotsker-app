@@ -97,7 +97,7 @@
         <RadioButton x:Name="navDash" Style="{StaticResource Nav}" Content="Genel Bakış" GroupName="nav" Checked="Nav_Checked" Tag="dash"/>
         <RadioButton x:Name="navClean" Style="{StaticResource Nav}" Content="Temizlik" GroupName="nav" Checked="Nav_Checked" Tag="clean"/>
         <RadioButton x:Name="navTweaks" Style="{StaticResource Nav}" Content="Windows Ayarları" GroupName="nav" Checked="Nav_Checked" Tag="tweaks"/>
-        <TextBlock Text="Oyun Profili (yakında)" Foreground="#5E626B" Padding="12,9"/>
+        <RadioButton x:Name="navGames" Style="{StaticResource Nav}" Content="Oyun Profili" GroupName="nav" Checked="Nav_Checked" Tag="games"/>
       </StackPanel>
     </Border>
 
@@ -209,6 +209,21 @@
           </StackPanel>
           <TextBlock x:Name="tweakStatus" Text="Uygulamadan önce otomatik geri yükleme noktası oluşturulur." Foreground="#8C9099" Margin="0,8,0,0" TextWrapping="Wrap"/>
         </StackPanel>
+      </Grid>
+
+      <!-- OYUN PROFILI -->
+      <Grid x:Name="pgGames" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Oyun Profili" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Oyunu kendisi bulur, sen uygulamayı açmadan hızlandırır. Boşta çok az kaynak kullanır." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="gamesPanel" Margin="0,0,10,0"/>
+        </ScrollViewer>
       </Grid>
     </Grid>
   </Grid>

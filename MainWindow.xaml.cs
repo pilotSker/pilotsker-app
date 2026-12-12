@@ -32,6 +32,16 @@ namespace PilotSker
             cats = Cleaner.Build();
             foreach (CleanCategory c in cats) c.PropertyChanged += OnCatChanged;
             cleanList.ItemsSource = cats;
+            Closing += delegate (object s, CancelEventArgs ev)
+            {
+                if (Settings.Engine && !App.Quitting) { ev.Cancel = true; Hide(); }
+                else { App.ExitAll(); }
+            };
+            IsVisibleChanged += delegate
+            {
+                if (IsVisible && pgDash.Visibility == Visibility.Visible) { Tick(); timer.Start(); }
+                else timer.Stop();
+            };
             navDash.IsChecked = true;
         }
 
@@ -49,12 +59,14 @@ namespace PilotSker
 
         private void Nav_Checked(object sender, RoutedEventArgs e)
         {
-            if (pgDash == null || pgClean == null || pgTweaks == null) return;
+            if (pgDash == null || pgClean == null || pgTweaks == null || pgGames == null) return;
             string tag = (string)((RadioButton)sender).Tag;
             pgDash.Visibility = tag == "dash" ? Visibility.Visible : Visibility.Collapsed;
             pgClean.Visibility = tag == "clean" ? Visibility.Visible : Visibility.Collapsed;
             pgTweaks.Visibility = tag == "tweaks" ? Visibility.Visible : Visibility.Collapsed;
+            pgGames.Visibility = tag == "games" ? Visibility.Visible : Visibility.Collapsed;
             if (tag == "tweaks") BuildTweaks();
+            if (tag == "games") BuildGames();
             // Canli sensorler yalniz Genel Bakis acikken calisir (CPU tasarrufu)
             if (tag == "dash") { Tick(); timer.Start(); } else timer.Stop();
             if (tag == "clean" && !scannedOnce && !busy) BtnScan_Click(null, null);
@@ -68,7 +80,7 @@ namespace PilotSker
             btnApply.IsEnabled = !on;
             btnRevert.IsEnabled = !on;
             btnPresetRec.IsEnabled = !on; btnPresetUnlost.IsEnabled = !on; btnPresetNone.IsEnabled = !on;
-            navDash.IsEnabled = !on; navClean.IsEnabled = !on; navTweaks.IsEnabled = !on;
+            navDash.IsEnabled = !on; navClean.IsEnabled = !on; navTweaks.IsEnabled = !on; navGames.IsEnabled = !on;
         }
 
         private async void BtnScan_Click(object sender, RoutedEventArgs e)
