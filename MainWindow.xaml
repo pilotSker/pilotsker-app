@@ -96,7 +96,7 @@
         </StackPanel>
         <RadioButton x:Name="navDash" Style="{StaticResource Nav}" Content="Genel Bakış" GroupName="nav" Checked="Nav_Checked" Tag="dash"/>
         <RadioButton x:Name="navClean" Style="{StaticResource Nav}" Content="Temizlik" GroupName="nav" Checked="Nav_Checked" Tag="clean"/>
-        <TextBlock Text="Windows Ayarları (yakında)" Foreground="#5E626B" Padding="12,9"/>
+        <RadioButton x:Name="navTweaks" Style="{StaticResource Nav}" Content="Windows Ayarları" GroupName="nav" Checked="Nav_Checked" Tag="tweaks"/>
         <TextBlock Text="Oyun Profili (yakında)" Foreground="#5E626B" Padding="12,9"/>
       </StackPanel>
     </Border>
@@ -178,6 +178,36 @@
         <StackPanel Grid.Row="3" Margin="0,12,0,0">
           <ProgressBar x:Name="cleanProg" Style="{StaticResource Bar}" Margin="0"/>
           <TextBlock x:Name="cleanStatus" Text="Hazır." Foreground="#8C9099" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- WINDOWS AYARLARI -->
+      <Grid x:Name="pgTweaks" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Windows Ayarları" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Unlost videosundaki ve oyuncuların sık kullandığı ayarlar. İstediklerini işaretle, uygula." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+          <TextBlock Text="Hazır paketler:" VerticalAlignment="Center" Foreground="#8C9099" Margin="0,0,10,0"/>
+          <Button x:Name="btnPresetRec" Style="{StaticResource Ghost}" Height="34" Padding="14,0" Content="Önerilen (Unlost + benim)" Click="BtnPreset_Click" Tag="rec"/>
+          <Button x:Name="btnPresetUnlost" Style="{StaticResource Ghost}" Height="34" Padding="14,0" Margin="8,0,0,0" Content="Sadece Unlost" Click="BtnPreset_Click" Tag="unlost"/>
+          <Button x:Name="btnPresetNone" Style="{StaticResource Ghost}" Height="34" Padding="14,0" Margin="8,0,0,0" Content="Hepsini kapat" Click="BtnPreset_Click" Tag="none"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="tweakPanel" Margin="0,0,10,0"/>
+        </ScrollViewer>
+        <StackPanel Grid.Row="3" Margin="0,12,0,0">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="btnApply" Style="{StaticResource Primary}" Content="Seçilenleri Uygula" Click="BtnApply_Click"/>
+            <Button x:Name="btnRevert" Style="{StaticResource Ghost}" Content="Geri Al (mümkün olanlar)" Margin="10,0,0,0" Click="BtnRevert_Click"/>
+          </StackPanel>
+          <TextBlock x:Name="tweakStatus" Text="Uygulamadan önce otomatik geri yükleme noktası oluşturulur." Foreground="#8C9099" Margin="0,8,0,0" TextWrapping="Wrap"/>
         </StackPanel>
       </Grid>
     </Grid>
