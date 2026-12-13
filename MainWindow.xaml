@@ -98,6 +98,10 @@
         <RadioButton x:Name="navClean" Style="{StaticResource Nav}" Content="Temizlik" GroupName="nav" Checked="Nav_Checked" Tag="clean"/>
         <RadioButton x:Name="navTweaks" Style="{StaticResource Nav}" Content="Windows Ayarları" GroupName="nav" Checked="Nav_Checked" Tag="tweaks"/>
         <RadioButton x:Name="navGames" Style="{StaticResource Nav}" Content="Oyun Profili" GroupName="nav" Checked="Nav_Checked" Tag="games"/>
+        <RadioButton x:Name="navProcs" Style="{StaticResource Nav}" Content="Programlar" GroupName="nav" Checked="Nav_Checked" Tag="procs"/>
+        <RadioButton x:Name="navStart" Style="{StaticResource Nav}" Content="Başlangıç Programları" GroupName="nav" Checked="Nav_Checked" Tag="start"/>
+        <RadioButton x:Name="navInfo" Style="{StaticResource Nav}" Content="Sistem Bilgisi" GroupName="nav" Checked="Nav_Checked" Tag="info"/>
+        <RadioButton x:Name="navBig" Style="{StaticResource Nav}" Content="Büyük Dosyalar" GroupName="nav" Checked="Nav_Checked" Tag="big"/>
       </StackPanel>
     </Border>
 
@@ -224,6 +228,54 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
           <StackPanel x:Name="gamesPanel" Margin="0,0,10,0"/>
         </ScrollViewer>
+      </Grid>
+
+      <!-- PROGRAMLAR -->
+      <Grid x:Name="pgProcs" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Programlar" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="En çok RAM kullananlar. Oyundan önce gereksizleri kapat ya da önceliğini yükselt." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Button x:Name="btnRefProc" Grid.Row="1" Style="{StaticResource Ghost}" Content="Yenile" HorizontalAlignment="Left" Width="100" Margin="0,0,0,12"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="procList" Margin="0,0,10,0"/></ScrollViewer>
+        <TextBlock x:Name="procStatus" Grid.Row="3" Text="Sistem programları gösterilmez." Foreground="#8C9099" Margin="0,10,0,0"/>
+      </Grid>
+
+      <!-- BASLANGIC -->
+      <Grid x:Name="pgStart" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Başlangıç Programları" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Bilgisayar açılınca kendiliğinden başlayanlar. Kutuyu kaldırırsan açılışta başlamaz, program silinmez." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Button x:Name="btnRefStart" Grid.Row="1" Style="{StaticResource Ghost}" Content="Yenile" HorizontalAlignment="Left" Width="100" Margin="0,0,0,12"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="startList" Margin="0,0,10,0"/></ScrollViewer>
+      </Grid>
+
+      <!-- SISTEM BILGISI -->
+      <Grid x:Name="pgInfo" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Sistem Bilgisi" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Donanım ve işletim sistemi ayrıntıları, canlı kullanım ve sıcaklıklar." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <Button x:Name="btnCopy" Grid.Row="1" Style="{StaticResource Ghost}" Content="Raporu kopyala" HorizontalAlignment="Left" Width="150" Margin="0,0,0,10"/>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="sysList" Margin="0,0,10,0"/></ScrollViewer>
+      </Grid>
+
+      <!-- BUYUK DOSYALAR -->
+      <Grid x:Name="pgBig" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Büyük Dosyalar" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Kullanıcı klasöründeki 100 MB üstü dosyalar. Silinenler Geri Dönüşüm Kutusu'na gider." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+          <Button x:Name="btnBigScan" Style="{StaticResource Primary}" Content="Taramayı Başlat"/>
+          <TextBlock x:Name="bigStatus" Foreground="#8C9099" VerticalAlignment="Center" Margin="14,0,0,0"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="bigList" Margin="0,0,10,0"/></ScrollViewer>
       </Grid>
     </Grid>
   </Grid>

@@ -59,12 +59,20 @@ namespace PilotSker
 
         private void Nav_Checked(object sender, RoutedEventArgs e)
         {
-            if (pgDash == null || pgClean == null || pgTweaks == null || pgGames == null) return;
+            if (pgDash == null || pgClean == null || pgTweaks == null || pgGames == null || pgProcs == null || pgStart == null || pgInfo == null || pgBig == null) return;
             string tag = (string)((RadioButton)sender).Tag;
             pgDash.Visibility = tag == "dash" ? Visibility.Visible : Visibility.Collapsed;
             pgClean.Visibility = tag == "clean" ? Visibility.Visible : Visibility.Collapsed;
             pgTweaks.Visibility = tag == "tweaks" ? Visibility.Visible : Visibility.Collapsed;
             pgGames.Visibility = tag == "games" ? Visibility.Visible : Visibility.Collapsed;
+            pgProcs.Visibility = tag == "procs" ? Visibility.Visible : Visibility.Collapsed;
+            pgStart.Visibility = tag == "start" ? Visibility.Visible : Visibility.Collapsed;
+            pgInfo.Visibility = tag == "info" ? Visibility.Visible : Visibility.Collapsed;
+            pgBig.Visibility = tag == "big" ? Visibility.Visible : Visibility.Collapsed;
+            if (tag == "info") BuildInfo(); else StopInfoTimer();
+            if (tag == "big") WireBig();
+            if (tag == "procs") LoadProcs();
+            if (tag == "start") LoadStartup();
             if (tag == "tweaks") BuildTweaks();
             if (tag == "games") BuildGames();
             // Canli sensorler yalniz Genel Bakis acikken calisir (CPU tasarrufu)
@@ -80,7 +88,7 @@ namespace PilotSker
             btnApply.IsEnabled = !on;
             btnRevert.IsEnabled = !on;
             btnPresetRec.IsEnabled = !on; btnPresetUnlost.IsEnabled = !on; btnPresetNone.IsEnabled = !on;
-            navDash.IsEnabled = !on; navClean.IsEnabled = !on; navTweaks.IsEnabled = !on; navGames.IsEnabled = !on;
+            navDash.IsEnabled = !on; navClean.IsEnabled = !on; navTweaks.IsEnabled = !on; navGames.IsEnabled = !on; navProcs.IsEnabled = !on; navStart.IsEnabled = !on; navInfo.IsEnabled = !on; navBig.IsEnabled = !on;
         }
 
         private async void BtnScan_Click(object sender, RoutedEventArgs e)
