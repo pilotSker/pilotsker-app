@@ -8,7 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Derle
-        run: dotnet build PilotSker.csproj -c Release -o out
+        shell: pwsh
+        run: |
+          dotnet build PilotSker.csproj -c Release -o out *> build.log
+          $code = $LASTEXITCODE
+          Get-Content build.log | Where-Object { $_ -match 'error [A-Z]+\d+' } | ForEach-Object { $_.Trim() } | Select-Object -Unique -First 10 | ForEach-Object { Write-Host "::error::$_" }
+          exit $code
       - name: Exe'yi yukle
         uses: actions/upload-artifact@v4
         with:
