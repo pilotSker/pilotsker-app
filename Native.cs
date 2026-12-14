@@ -51,6 +51,7 @@ namespace PilotSker
         [DllImport("nvml.dll")] private static extern int nvmlDeviceGetTemperature(IntPtr h, int sensor, out uint t);
         [DllImport("nvml.dll")] private static extern int nvmlDeviceGetUtilizationRates(IntPtr h, out Util u);
         [DllImport("nvml.dll")] private static extern int nvmlDeviceGetMemoryInfo(IntPtr h, out MemInfo m);
+        [DllImport("nvml.dll")] private static extern int nvmlDeviceGetPowerUsage(IntPtr h, out uint mw);
         private static bool tried, ok;
         private static IntPtr dev = IntPtr.Zero;
 
@@ -68,6 +69,14 @@ namespace PilotSker
             }
             catch { ok = false; }
             return ok;
+        }
+
+        public static bool ReadPower(out double watts)
+        {
+            watts = 0;
+            if (!Available()) return false;
+            try { uint p; if (nvmlDeviceGetPowerUsage(dev, out p) == 0) { watts = p / 1000.0; return true; } } catch { }
+            return false;
         }
 
         public static bool Read(out int temp, out int util, out double memUsed, out double memTotal)
