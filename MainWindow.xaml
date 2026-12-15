@@ -78,6 +78,28 @@
         </Setter.Value>
       </Setter>
     </Style>
+    <Style x:Key="Pill" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#8C9099"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" CornerRadius="9" Background="Transparent" Padding="16,7">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F4F5F7"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#34D399"/>
+                <Setter Property="Foreground" Value="#06251D"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
   </Window.Resources>
   <Grid>
     <Grid.ColumnDefinitions>
@@ -97,6 +119,7 @@
         <RadioButton x:Name="navDash" Style="{StaticResource Nav}" Content="Genel Bakış" GroupName="nav" Checked="Nav_Checked" Tag="dash"/>
         <RadioButton x:Name="navClean" Style="{StaticResource Nav}" Content="Temizlik" GroupName="nav" Checked="Nav_Checked" Tag="clean"/>
         <RadioButton x:Name="navTweaks" Style="{StaticResource Nav}" Content="Windows Ayarları" GroupName="nav" Checked="Nav_Checked" Tag="tweaks"/>
+        <RadioButton x:Name="navAuto" Style="{StaticResource Nav}" Content="Otomatik Bakım" GroupName="nav" Checked="Nav_Checked" Tag="auto"/>
         <RadioButton x:Name="navGames" Style="{StaticResource Nav}" Content="Oyun Profili" GroupName="nav" Checked="Nav_Checked" Tag="games"/>
         <RadioButton x:Name="navProcs" Style="{StaticResource Nav}" Content="Programlar" GroupName="nav" Checked="Nav_Checked" Tag="procs"/>
         <RadioButton x:Name="navStart" Style="{StaticResource Nav}" Content="Başlangıç Programları" GroupName="nav" Checked="Nav_Checked" Tag="start"/>
@@ -277,6 +300,30 @@
         </StackPanel>
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="bigList" Margin="0,0,10,0"/></ScrollViewer>
       </Grid>
+
+      <!-- OTOMATIK BAKIM -->
+      <Grid x:Name="pgAuto" Visibility="Collapsed">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+          <TextBlock Text="Otomatik Bakım" FontSize="30" FontWeight="Bold"/>
+          <TextBlock Text="Bilgisayar kendi kendine, pencere açmadan temizlensin." Foreground="#8C9099" Margin="0,4,0,14" TextWrapping="Wrap"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="autoPanel" Margin="0,0,10,0"/></ScrollViewer>
+      </Grid>
+    </Grid>
+
+    <!-- ILK ACILIS SIHIRBAZI -->
+    <Grid x:Name="onboard" Grid.ColumnSpan="2" Background="#D9000000" Visibility="Collapsed">
+      <Border Style="{StaticResource Card}" Width="600" MaxHeight="640" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="30,26">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel>
+            <TextBlock Text="PilotSker'a hoş geldin" FontSize="26" FontWeight="Bold"/>
+            <TextBlock Text="İki kısa seçim yap, gerisini ben hallederim. Hepsini sonra değiştirebilirsin." Foreground="#8C9099" Margin="0,6,0,18" TextWrapping="Wrap"/>
+            <StackPanel x:Name="onbList"/>
+            <Button x:Name="btnOnbDone" Style="{StaticResource Primary}" Content="Kaydet ve başla" HorizontalAlignment="Right" Margin="0,22,0,0" Height="42" Padding="28,0" Click="BtnOnbDone_Click"/>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
     </Grid>
   </Grid>
 </Window>

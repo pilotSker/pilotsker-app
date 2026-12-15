@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Windows;
+using System.Windows.Threading;
 
 namespace PilotSker
 {
@@ -16,6 +17,24 @@ namespace PilotSker
         {
             base.OnStartup(e);
             bool trayArg = Array.IndexOf(e.Args, "--tray") >= 0;
+            if (Array.IndexOf(e.Args, "--autoclean") >= 0)
+            {
+                ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                Settings.Load();
+                Thread w0 = new Thread(delegate ()
+                {
+                    long f = Maintenance.RunAutoClean();
+                    Dispatcher.BeginInvoke(new Action(delegate
+                    {
+                        if (Settings.Toast) ToastWindow.Popup("Otomatik temizlik bitti", Cleaner.FormatSize(f) + " yer açıldı.", 4000);
+                        DispatcherTimer end = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+                        end.Tick += delegate { Shutdown(); };
+                        end.Start();
+                    }));
+                });
+                w0.IsBackground = true; w0.Start();
+                return;
+            }
             bool created;
             mutex = new Mutex(true, "Global\\PilotSkerApp2", out created);
             showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "Global\\PilotSkerApp2Show");

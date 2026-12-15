@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 
 namespace PilotSker
 {
@@ -11,6 +12,9 @@ namespace PilotSker
         public static bool AutoDetect = true, Prio = true, Power = true, Trim = true, Suspend = true, LowPrio = true, Svc = true, Toast = true;
         public static bool Engine = false;   // oyun acilinca otomatik hizlandir
         public static bool Startup = false;  // Windows acilinca arka planda baslat
+        public static string AutoFreq = "OFF"; // OFF, DAILY, WEEKLY, MONTHLY
+        public static string AutoTime = "20:00";
+        public static bool FirstRunDone = false;
         public static string FileOverride = null;
 
         private static string FilePath { get { return FileOverride ?? Path.Combine(Tweaks.AppDir, "settings.ini"); } }
@@ -46,6 +50,9 @@ namespace PilotSker
                         case "toast": Toast = B(v, Toast); break;
                         case "engine": Engine = B(v, Engine); break;
                         case "startup": Startup = B(v, Startup); break;
+                        case "autoFreq": if (v == "OFF" || v == "DAILY" || v == "WEEKLY" || v == "MONTHLY") AutoFreq = v; break;
+                        case "autoTime": if (Regex.IsMatch(v, @"^\d\d:\d\d$")) AutoTime = v; break;
+                        case "firstRunDone": FirstRunDone = B(v, FirstRunDone); break;
                     }
                 }
             }
@@ -60,7 +67,8 @@ namespace PilotSker
                 string[] lines = new string[] {
                     "games=" + string.Join("|", Games), "suspendList=" + string.Join("|", SuspendList),
                     "autoDetect=" + AutoDetect, "prio=" + Prio, "power=" + Power, "trim=" + Trim, "suspend=" + Suspend,
-                    "lowprio=" + LowPrio, "svc=" + Svc, "toast=" + Toast, "engine=" + Engine, "startup=" + Startup };
+                    "lowprio=" + LowPrio, "svc=" + Svc, "toast=" + Toast, "engine=" + Engine, "startup=" + Startup,
+                    "autoFreq=" + AutoFreq, "autoTime=" + AutoTime, "firstRunDone=" + FirstRunDone };
                 File.WriteAllLines(FilePath, lines);
             }
             catch { }
